@@ -14,6 +14,7 @@
     formatShortDate,
   } from '../../utils/format.js';
   import { toasts } from '../../stores/toast.svelte.js';
+  import { navigateTo } from '../../utils/navigation.js';
 
   let {
     initialImportId = null,
@@ -357,6 +358,16 @@
                     <Badge variant="brand">
                       En mi stock · Mi venta: {formatARS(row.my_sale_price)}
                     </Badge>
+                    <button
+                      type="button"
+                      class="remarcar-link"
+                      onclick={(e) => {
+                        e.stopPropagation();
+                        navigateTo(`/products?q=${encodeURIComponent(row.code)}`);
+                      }}
+                    >
+                      Remarcar en Mi Stock →
+                    </button>
                   {/if}
                 </div>
               </td>
@@ -597,7 +608,24 @@
   .sub-badges {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.35rem;
+  }
+
+  .remarcar-link {
+    border: 1px solid var(--color-accent-blue);
+    background: var(--color-accent-blue-soft);
+    color: var(--color-accent-blue);
+    border-radius: var(--radius-sm);
+    padding: 0.1rem 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .remarcar-link:hover {
+    background: var(--color-accent-blue);
+    color: #ffffff;
   }
 
   .text-up {
