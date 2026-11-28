@@ -3,6 +3,7 @@
   import AppNavbar from './lib/components/AppNavbar.svelte';
   import Toast from './lib/components/Toast.svelte';
   import LoginPage from './pages/LoginPage.svelte';
+  import ProductsPage from './pages/ProductsPage.svelte';
   import SupplierCatalogPage from './pages/SupplierCatalogPage.svelte';
   import { auth } from './lib/stores/auth.svelte.js';
   import { navigateTo } from './lib/utils/navigation.js';
@@ -58,6 +59,8 @@
       <div class="app-loading">Verificando sesión...</div>
     {:else if !auth.isAuthenticated || currentPath === '/login'}
       <LoginPage />
+    {:else if currentPath.startsWith('/products')}
+      <ProductsPage />
     {:else if currentPath.startsWith('/supplier-catalog')}
       <SupplierCatalogPage />
     {:else}

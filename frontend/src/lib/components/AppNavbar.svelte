@@ -22,6 +22,12 @@
         >
           Lista de Proveedor
         </a>
+        <a
+          href="/products"
+          class:active={currentPath.startsWith('/products')}
+        >
+          Mi Stock
+        </a>
       </nav>
 
       <div class="lc-navbar__user">
